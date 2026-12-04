@@ -1,0 +1,21 @@
+# Private study notes and course material
+EXPLAINER.md
+EXPLAINER.txt
+PRESENTATION_SCRIPT.md
+DS207_MiniProject_Guidelines.pdf
+
+# Superseded proof of concept (the notebook replaces it)
+poc.py
+openstat.py
+data/raw/permits.csv
+
+# Poster (submitted separately, not part of the public repo)
+poster.html
+poster.pdf
+tools/make_poster_figures.py
+
+# Generated (the notebook recreates outputs/ when run)
+outputs/
+webapp/data/places.geojson
+.ipynb_checkpoints/
+__pycache__/

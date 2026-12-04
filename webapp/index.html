@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure Intelligence Planner</title>
+<meta name="description" content="Where should the Philippines build next? A data-driven ranking of 580 province × infrastructure projects from PSA OpenSTAT data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="screen map-screen" aria-label="Map">
+  <div id="map" role="img" aria-label="Choropleth map of Philippine provinces and highly urbanized cities"></div>
+
+  <div class="float controls">
+    <p class="eyebrow">Infrastructure Intelligence Planner</p>
+    <h1>Where should the Philippines build next?</h1>
+    <div class="seg" role="radiogroup" aria-label="Map view">
+      <button role="radio" data-view="priority" aria-checked="true">Priority</button>
+      <button role="radio" data-view="gap" aria-checked="false">Service gap</button>
+    </div>
+    <label class="select">Sector
+      <select id="sector">
+        <option value="all">Best sector per place</option>
+        <option value="power_water">Power &amp; water</option>
+        <option value="transport">Transport</option>
+        <option value="ict">ICT</option>
+        <option value="health">Health</option>
+        <option value="education">Education</option>
+      </select>
+    </label>
+    <div class="zoom-chips" aria-label="Zoom to">
+      <button data-bbox="116.9,4.5,126.7,21.2">Philippines</button>
+      <button data-bbox="120.9,14.35,121.15,14.78">Metro Manila</button>
+      <button data-bbox="123.75,10.2,124.1,10.45">Metro Cebu</button>
+      <button data-bbox="119.3,4.5,125.0,8.4">BARMM</button>
+    </div>
+  </div>
+
+  <div class="side">
+    <section class="float top3" aria-label="Top 3">
+      <h2 id="top3-title">Top 3</h2>
+      <ol id="top3"></ol>
+    </section>
+    <section id="detail" class="float detail" hidden aria-live="polite"></section>
+  </div>
+
+  <div class="float legend">
+    <div id="legend-body"></div>
+    <small class="credit">Boundaries: NAMRIA &amp; PSA via OCHA · Data: PSA OpenSTAT</small>
+  </div>
+  <a class="next" href="#about" aria-label="How it works">How it works ↓</a>
+</section>
+
+<section class="screen about" id="about">
+  <div class="about-inner">
+    <h2>How it works</h2>
+    <p class="lede">Every province and city gets a score for each of five kinds of infrastructure. Higher score = build there first.</p>
+    <ol class="steps">
+      <li><h3>Find the gap</h3><p>Compare each place's services with what its income predicts. Less than expected means under-served.</p><span>Regression</span></li>
+      <li><h3>Weigh it</h3><p>A civil engineer decided how much the gap, growth, poverty and population growth should count.</p><span>AHP</span></li>
+      <li><h3>Rank it</h3><p>Add it all into one score per place and sector, then sort.</p><span>Weighted score</span></li>
+      <li><h3>Check it</h3><p>Re-run the ranking 2,000 times on slightly different data. Projects that keep coming out on top are safe bets.</p><span>Bootstrap</span></li>
+    </ol>
+    <h3 class="sub">What we found</h3>
+    <ul class="kpis">
+      <li><b>16 of 20</b><span>top projects are in Mindanao</span></li>
+      <li><b>ICT</b><span>is the one gap Mindanao has across the board</span></li>
+      <li><b>16 of 20</b><span>stay in the top 20 in at least 80% of re-runs</span></li>
+    </ul>
+    <p class="caveat">A shortlist, not a costed plan. "Infrastructure" here means each sector's economic output per person, because PSA has no province-level counts of roads or hospitals.</p>
+    <footer class="foot">Data: PSA OpenSTAT (Provincial Product Accounts 2018 &amp; 2024, 2024 Census, 2023 Poverty Statistics). Boundaries: NAMRIA &amp; PSA via OCHA COD-AB (CC BY-IGO), packaged by <a href="https://github.com/faeldon/philippines-json-maps">faeldon/philippines-json-maps</a>. DS 207 · UP Cebu. Code written with AI assistance (Claude), reviewed by the authors.</footer>
+  </div>
+</section>
+
+<div id="tip" class="tip" hidden></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
